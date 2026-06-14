@@ -5,10 +5,6 @@ import numpy as np
 import pandas as pd
 
 
-# --------------------------------------------------
-# 1. Project settings
-# --------------------------------------------------
-
 PROCESSED_DATA_PATH = "data/processed"
 OUTPUTS_PATH = "outputs"
 
@@ -22,11 +18,6 @@ RISK_FREE_RATE = 0.00
 
 os.makedirs(OUTPUTS_PATH, exist_ok=True)
 
-
-# --------------------------------------------------
-# 2. Load portfolio returns
-# --------------------------------------------------
-
 print("Loading portfolio returns...")
 
 returns = pd.read_csv(
@@ -39,10 +30,6 @@ returns = returns.sort_index()
 
 print(f"Loaded portfolio returns with {returns.shape[0]} rows and {returns.shape[1]} portfolios.")
 
-
-# --------------------------------------------------
-# 3. Helper functions
-# --------------------------------------------------
 
 def annualised_return(return_series: pd.Series) -> float:
     return_series = return_series.dropna()
@@ -110,11 +97,6 @@ def information_ratio(return_series: pd.Series, benchmark_series: pd.Series) -> 
 
     return active_return_annualised / te
 
-
-# --------------------------------------------------
-# 4. Define subperiods
-# --------------------------------------------------
-
 subperiods = {
     "Full sample, 2019 onwards": "2019-01-03",
     "COVID-era onwards, 2020 onwards": "2020-01-01",
@@ -123,9 +105,7 @@ subperiods = {
 }
 
 
-# --------------------------------------------------
-# 5. Run subperiod analysis
-# --------------------------------------------------
+# Run subperiod analysis
 
 all_results = []
 
@@ -171,10 +151,6 @@ subperiod_summary = subperiod_summary.sort_values(
 )
 
 
-# --------------------------------------------------
-# 6. Create compact ranking table
-# --------------------------------------------------
-
 ranking_table = subperiod_summary.copy()
 
 ranking_table["rank_by_annualised_return"] = (
@@ -206,9 +182,6 @@ ranking_table = ranking_table[
 ]
 
 
-# --------------------------------------------------
-# 7. Save outputs
-# --------------------------------------------------
 
 subperiod_summary_file = os.path.join(
     OUTPUTS_PATH,
@@ -225,11 +198,6 @@ ranking_table.to_csv(ranking_table_file, index=False)
 
 print(f"\nSaved subperiod performance summary to: {subperiod_summary_file}")
 print(f"Saved subperiod ranking table to: {ranking_table_file}")
-
-
-# --------------------------------------------------
-# 8. Print key report-friendly outputs
-# --------------------------------------------------
 
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 200)

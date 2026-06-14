@@ -4,11 +4,6 @@ import os
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
-# --------------------------------------------------
-# 1. Project settings
-# --------------------------------------------------
-
 PROCESSED_DATA_PATH = "data/processed"
 OUTPUTS_PATH = "outputs"
 FIGURES_PATH = "figures"
@@ -36,10 +31,6 @@ PERFORMANCE_SUMMARY_FILE = os.path.join(
 os.makedirs(FIGURES_PATH, exist_ok=True)
 
 
-# --------------------------------------------------
-# 2. Load data
-# --------------------------------------------------
-
 print("Loading data for charts...")
 
 returns = pd.read_csv(
@@ -63,9 +54,7 @@ drawdowns = pd.read_csv(
 performance_summary = pd.read_csv(PERFORMANCE_SUMMARY_FILE)
 
 
-# --------------------------------------------------
-# 3. Chart 1: Cumulative wealth
-# --------------------------------------------------
+# Chart 1: Cumulative wealth
 
 plt.figure(figsize=(12, 7))
 
@@ -86,9 +75,7 @@ plt.close()
 print(f"Saved: {file_path}")
 
 
-# --------------------------------------------------
-# 4. Chart 2: Cumulative wealth, log scale
-# --------------------------------------------------
+# Chart 2: Cumulative wealth, log scale
 
 plt.figure(figsize=(12, 7))
 
@@ -109,10 +96,7 @@ plt.close()
 
 print(f"Saved: {file_path}")
 
-
-# --------------------------------------------------
-# 5. Chart 3: Drawdowns
-# --------------------------------------------------
+# Chart 3: Drawdowns
 
 plt.figure(figsize=(12, 7))
 
@@ -133,9 +117,7 @@ plt.close()
 print(f"Saved: {file_path}")
 
 
-# --------------------------------------------------
-# 6. Chart 4: Annualised return versus volatility
-# --------------------------------------------------
+# Chart 4: Annualised return versus volatility
 
 plt.figure(figsize=(10, 7))
 
@@ -167,9 +149,7 @@ plt.close()
 print(f"Saved: {file_path}")
 
 
-# --------------------------------------------------
-# 7. Chart 5: Sharpe ratio bar chart
-# --------------------------------------------------
+# Chart 5: Sharpe ratio bar chart
 
 sharpe_data = performance_summary.sort_values(
     "sharpe_ratio_rf_0",
@@ -196,10 +176,7 @@ plt.close()
 print(f"Saved: {file_path}")
 
 
-# --------------------------------------------------
-# 8. Chart 6: Rolling 12-month returns
-# --------------------------------------------------
-
+# Chart 6: Rolling 12-month returns
 rolling_12m_returns = (
     (1 + returns)
     .rolling(window=252)
@@ -225,9 +202,7 @@ plt.close()
 print(f"Saved: {file_path}")
 
 
-# --------------------------------------------------
-# 9. Chart 7: Rolling correlation with QQQ
-# --------------------------------------------------
+# Chart 7: Rolling correlation with QQQ
 
 rolling_corr_with_qqq = pd.DataFrame(index=returns.index)
 
@@ -257,10 +232,6 @@ plt.close()
 
 print(f"Saved: {file_path}")
 
-
-# --------------------------------------------------
-# 10. Save rolling return and correlation data
-# --------------------------------------------------
 
 rolling_12m_returns_file = os.path.join(
     PROCESSED_DATA_PATH,

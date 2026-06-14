@@ -4,19 +4,10 @@ import os
 import pandas as pd
 
 
-# --------------------------------------------------
-# 1. Project settings
-# --------------------------------------------------
-
 OUTPUTS_PATH = "outputs"
 REPORT_TABLES_PATH = os.path.join(OUTPUTS_PATH, "report_tables")
 
 os.makedirs(REPORT_TABLES_PATH, exist_ok=True)
-
-
-# --------------------------------------------------
-# 2. Helper functions
-# --------------------------------------------------
 
 def pct(x):
     if pd.isna(x):
@@ -33,10 +24,7 @@ def p_value(x):
         return ""
     return f"{x:.3f}"
 
-
-# --------------------------------------------------
-# 3. Table 1: Main performance summary
-# --------------------------------------------------
+# Main performance summary
 
 performance = pd.read_csv(
     os.path.join(OUTPUTS_PATH, "performance_summary.csv")
@@ -85,9 +73,7 @@ formatted_main_performance.to_csv(
 )
 
 
-# --------------------------------------------------
-# 4. Table 2: Subperiod ranking table
-# --------------------------------------------------
+# Subperiod ranking table
 
 subperiod = pd.read_csv(
     os.path.join(OUTPUTS_PATH, "subperiod_ranking_table.csv")
@@ -135,9 +121,7 @@ formatted_subperiod.to_csv(
 )
 
 
-# --------------------------------------------------
-# 5. Table 3: Robustness tests
-# --------------------------------------------------
+# Robustness tests
 
 robustness = pd.read_csv(
     os.path.join(OUTPUTS_PATH, "robustness_summary.csv")
@@ -202,9 +186,7 @@ formatted_robustness.to_csv(
 )
 
 
-# --------------------------------------------------
-# 6. Table 4: Factor alpha summary
-# --------------------------------------------------
+# Factor alpha summary
 
 alpha = pd.read_csv(
     os.path.join(OUTPUTS_PATH, "factor_alpha_summary.csv")
@@ -250,11 +232,6 @@ formatted_alpha.to_csv(
     index=False
 )
 
-
-# --------------------------------------------------
-# 7. Save all tables into one Excel workbook
-# --------------------------------------------------
-
 excel_file = os.path.join(
     REPORT_TABLES_PATH,
     "report_tables.xlsx"
@@ -266,10 +243,6 @@ with pd.ExcelWriter(excel_file, engine="openpyxl") as writer:
     formatted_robustness.to_excel(writer, sheet_name="Robustness tests", index=False)
     formatted_alpha.to_excel(writer, sheet_name="Factor alpha", index=False)
 
-
-# --------------------------------------------------
-# 8. Print confirmation
-# --------------------------------------------------
 
 print("Saved report-ready tables to:")
 print(REPORT_TABLES_PATH)

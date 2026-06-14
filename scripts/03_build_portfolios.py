@@ -4,11 +4,6 @@ import os
 import pandas as pd
 import numpy as np
 
-
-# --------------------------------------------------
-# 1. Project settings
-# --------------------------------------------------
-
 PROCESSED_DATA_PATH = "data/processed"
 OUTPUTS_PATH = "outputs"
 
@@ -17,10 +12,6 @@ RETURNS_FILE = os.path.join(PROCESSED_DATA_PATH, "daily_returns_main_sample.csv"
 os.makedirs(PROCESSED_DATA_PATH, exist_ok=True)
 os.makedirs(OUTPUTS_PATH, exist_ok=True)
 
-
-# --------------------------------------------------
-# 2. Load daily returns
-# --------------------------------------------------
 
 print("Loading daily returns...")
 
@@ -33,11 +24,6 @@ returns = pd.read_csv(
 returns = returns.sort_index()
 
 print(f"Loaded daily returns with {returns.shape[0]} rows and {returns.shape[1]} tickers.")
-
-
-# --------------------------------------------------
-# 3. Define portfolio constituents
-# --------------------------------------------------
 
 portfolio_definitions = {
     "Pure_AI_Tech": [
@@ -70,10 +56,6 @@ portfolio_definitions = {
 }
 
 
-# --------------------------------------------------
-# 4. Check all required tickers exist
-# --------------------------------------------------
-
 all_required_tickers = sorted(
     set(ticker for tickers in portfolio_definitions.values() for ticker in tickers)
 )
@@ -85,10 +67,6 @@ if missing_tickers:
 
 print("All portfolio tickers found in return data.")
 
-
-# --------------------------------------------------
-# 5. Monthly rebalanced portfolio function
-# --------------------------------------------------
 
 def monthly_rebalanced_portfolio(asset_returns: pd.DataFrame) -> pd.Series:
     """
@@ -137,10 +115,6 @@ def monthly_rebalanced_portfolio(asset_returns: pd.DataFrame) -> pd.Series:
     )
 
 
-# --------------------------------------------------
-# 6. Build portfolio daily returns
-# --------------------------------------------------
-
 portfolio_returns = pd.DataFrame(index=returns.index)
 
 for portfolio_name, tickers in portfolio_definitions.items():
@@ -152,11 +126,6 @@ for portfolio_name, tickers in portfolio_definitions.items():
         portfolio_returns[portfolio_name] = monthly_rebalanced_portfolio(selected_returns)
 
 print("Built monthly rebalanced portfolio returns.")
-
-
-# --------------------------------------------------
-# 7. Build 50/50 mixed AI portfolio
-# --------------------------------------------------
 
 portfolio_returns["Mixed_AI"] = (
     0.5 * portfolio_returns["Pure_AI_Tech"]
@@ -176,20 +145,12 @@ portfolio_returns = portfolio_returns[
     ]
 ]
 
-
-# --------------------------------------------------
-# 8. Calculate cumulative returns
-# --------------------------------------------------
-
+# Calculate cumulative returns
 cumulative_returns = (1 + portfolio_returns).cumprod()
 
 # Start cumulative wealth at 1.0
 cumulative_returns = cumulative_returns.rename_axis("Date")
 
-
-# --------------------------------------------------
-# 9. Calculate monthly portfolio returns
-# --------------------------------------------------
 
 monthly_portfolio_returns = (
     (1 + portfolio_returns)
@@ -198,10 +159,6 @@ monthly_portfolio_returns = (
     - 1
 )
 
-
-# --------------------------------------------------
-# 10. Save outputs
-# --------------------------------------------------
 
 daily_portfolio_returns_file = os.path.join(
     PROCESSED_DATA_PATH,
@@ -226,11 +183,6 @@ print(f"Saved daily portfolio returns to: {daily_portfolio_returns_file}")
 print(f"Saved cumulative returns to: {cumulative_returns_file}")
 print(f"Saved monthly portfolio returns to: {monthly_portfolio_returns_file}")
 
-
-# --------------------------------------------------
-# 11. Save portfolio constituent table
-# --------------------------------------------------
-
 constituent_rows = []
 
 for portfolio_name, tickers in portfolio_definitions.items():
@@ -250,11 +202,6 @@ constituents_file = os.path.join(
 constituents.to_csv(constituents_file, index=False)
 
 print(f"Saved portfolio constituents to: {constituents_file}")
-
-
-# --------------------------------------------------
-# 12. Print preview
-# --------------------------------------------------
 
 print("\nPortfolio daily returns preview:")
 print(portfolio_returns.tail())

@@ -4,20 +4,10 @@ import os
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
-# --------------------------------------------------
-# 1. Project settings
-# --------------------------------------------------
-
 OUTPUTS_PATH = "outputs"
 FIGURES_PATH = "figures"
 
 os.makedirs(FIGURES_PATH, exist_ok=True)
-
-
-# --------------------------------------------------
-# 2. Load raw output tables
-# --------------------------------------------------
 
 performance = pd.read_csv(
     os.path.join(OUTPUTS_PATH, "performance_summary.csv")
@@ -35,11 +25,6 @@ alpha = pd.read_csv(
     os.path.join(OUTPUTS_PATH, "factor_alpha_summary.csv")
 )
 
-
-# --------------------------------------------------
-# 3. Helper function
-# --------------------------------------------------
-
 def clean_name(name):
     return (
         name
@@ -54,10 +39,7 @@ def clean_name(name):
     )
 
 
-# --------------------------------------------------
-# 4. Figure 8: Annualised return comparison
-# --------------------------------------------------
-
+# Annualised return comparison
 main = performance.copy()
 main["display_name"] = main["portfolio"].map(clean_name)
 main = main.sort_values("annualised_return", ascending=True)
@@ -76,10 +58,7 @@ plt.close()
 
 print(f"Saved: {file_path}")
 
-
-# --------------------------------------------------
-# 5. Figure 9: Risk-adjusted performance
-# --------------------------------------------------
+# Risk-adjusted performance
 
 main = performance.copy()
 main["display_name"] = main["portfolio"].map(clean_name)
@@ -99,10 +78,7 @@ plt.close()
 
 print(f"Saved: {file_path}")
 
-
-# --------------------------------------------------
-# 6. Figure 10: Factor-adjusted alpha
-# --------------------------------------------------
+# Factor-adjusted alpha
 
 alpha_focus = alpha[
     alpha["model"] == "Fama_French_5_Factor_Plus_Momentum"
@@ -125,10 +101,7 @@ plt.close()
 
 print(f"Saved: {file_path}")
 
-
-# --------------------------------------------------
-# 7. Figure 11: AI-boom period annualised returns
-# --------------------------------------------------
+# AI-boom period annualised returns
 
 ai_boom = subperiod[
     subperiod["period"] == "AI-boom period, post-ChatGPT"
@@ -151,10 +124,7 @@ plt.close()
 
 print(f"Saved: {file_path}")
 
-
-# --------------------------------------------------
-# 8. Figure 12: Robustness tests against QQQ
-# --------------------------------------------------
+# Robustness tests against QQQ
 
 robustness_focus = robustness[
     (robustness["test_period"] == "Full sample, 2019 onwards") &
@@ -189,9 +159,7 @@ plt.close()
 print(f"Saved: {file_path}")
 
 
-# --------------------------------------------------
-# 9. Figure 13: Drawdown comparison from main table
-# --------------------------------------------------
+# Drawdown comparison from main table
 
 main = performance.copy()
 main["display_name"] = main["portfolio"].map(clean_name)

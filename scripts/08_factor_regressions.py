@@ -11,10 +11,6 @@ import pandas as pd
 import statsmodels.api as sm
 
 
-# --------------------------------------------------
-# 1. Project settings
-# --------------------------------------------------
-
 PROCESSED_DATA_PATH = "data/processed"
 RAW_DATA_PATH = "data/raw"
 OUTPUTS_PATH = "outputs"
@@ -30,10 +26,6 @@ os.makedirs(PROCESSED_DATA_PATH, exist_ok=True)
 os.makedirs(RAW_DATA_PATH, exist_ok=True)
 os.makedirs(OUTPUTS_PATH, exist_ok=True)
 
-
-# --------------------------------------------------
-# 2. Load portfolio returns
-# --------------------------------------------------
 
 print("Loading portfolio returns...")
 
@@ -53,10 +45,6 @@ print(f"Start: {start_date.date()}")
 print(f"End:   {end_date.date()}")
 print(f"Rows:  {portfolio_returns.shape[0]}")
 
-
-# --------------------------------------------------
-# 3. Download and parse Kenneth French factor data
-# --------------------------------------------------
 
 def download_zip(url: str, output_path: str) -> str:
     print(f"Downloading: {url}")
@@ -160,10 +148,6 @@ print("\nFactor preview:")
 print(factors.head())
 
 
-# --------------------------------------------------
-# 4. Define regression helper
-# --------------------------------------------------
-
 def run_factor_regression(
     portfolio_name: str,
     model_name: str,
@@ -235,11 +219,7 @@ def run_factor_regression(
 
     return summary_row, coefficient_rows
 
-
-# --------------------------------------------------
-# 5. Run regressions
-# --------------------------------------------------
-
+# Run regressions
 models = {
     "CAPM": ["Mkt-RF"],
     "Fama_French_3_Factor": ["Mkt-RF", "SMB", "HML"],
@@ -279,10 +259,6 @@ regression_summary = pd.DataFrame(summary_rows)
 regression_coefficients = pd.DataFrame(coefficient_rows)
 
 
-# --------------------------------------------------
-# 6. Create report-friendly alpha summary
-# --------------------------------------------------
-
 alpha_summary = regression_summary[
     [
         "portfolio",
@@ -301,10 +277,6 @@ alpha_summary = alpha_summary.sort_values(
     ascending=[True, False]
 )
 
-
-# --------------------------------------------------
-# 7. Save outputs
-# --------------------------------------------------
 
 regression_summary_file = os.path.join(
     OUTPUTS_PATH,
@@ -329,10 +301,6 @@ print(f"\nSaved regression summary to: {regression_summary_file}")
 print(f"Saved regression coefficients to: {regression_coefficients_file}")
 print(f"Saved alpha summary to: {alpha_summary_file}")
 
-
-# --------------------------------------------------
-# 8. Print key output
-# --------------------------------------------------
 
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 220)

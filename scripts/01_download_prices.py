@@ -15,7 +15,7 @@ os.makedirs(RAW_DATA_PATH, exist_ok=True)
 os.makedirs(PROCESSED_DATA_PATH, exist_ok=True)
 
 
-# 2. Define tickers
+# Define tickers
 
 tickers = {
     # Pure AI tech portfolio
@@ -57,13 +57,7 @@ tickers = {
     "QQQ": "Nasdaq-100 ETF",
 }
 
-
 all_tickers = list(tickers.keys())
-
-
-# --------------------------------------------------
-# 3. Download adjusted price data
-# --------------------------------------------------
 
 print("Downloading price data...")
 
@@ -85,21 +79,13 @@ else:
 
 prices = prices.sort_index()
 
-
-# --------------------------------------------------
-# 4. Save raw adjusted close prices
-# --------------------------------------------------
-
 raw_price_file = os.path.join(RAW_DATA_PATH, "adjusted_close_prices.csv")
 prices.to_csv(raw_price_file)
 
 print(f"Saved adjusted close prices to: {raw_price_file}")
 
 
-# --------------------------------------------------
-# 5. Basic data quality checks
-# --------------------------------------------------
-
+# Basic data quality checks
 summary = pd.DataFrame({
     "company_name": pd.Series(tickers),
     "first_valid_date": prices.apply(lambda x: x.first_valid_index()),
@@ -115,10 +101,7 @@ summary.to_csv(summary_file)
 
 print(f"Saved data availability summary to: {summary_file}")
 
-
-# --------------------------------------------------
-# 6. Print summary to screen
-# --------------------------------------------------
+# Print summary to screen
 
 print("\nData availability summary:")
 print(summary)

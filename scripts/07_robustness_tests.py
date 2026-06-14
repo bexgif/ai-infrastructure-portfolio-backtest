@@ -4,11 +4,6 @@ import os
 import numpy as np
 import pandas as pd
 
-
-# --------------------------------------------------
-# 1. Project settings
-# --------------------------------------------------
-
 PROCESSED_DATA_PATH = "data/processed"
 OUTPUTS_PATH = "outputs"
 
@@ -23,10 +18,6 @@ RISK_FREE_RATE = 0.00
 os.makedirs(OUTPUTS_PATH, exist_ok=True)
 
 
-# --------------------------------------------------
-# 2. Load stock-level daily returns
-# --------------------------------------------------
-
 print("Loading stock-level daily returns...")
 
 returns = pd.read_csv(
@@ -39,10 +30,6 @@ returns = returns.sort_index()
 
 print(f"Loaded returns with {returns.shape[0]} rows and {returns.shape[1]} tickers.")
 
-
-# --------------------------------------------------
-# 3. Portfolio helper function
-# --------------------------------------------------
 
 def monthly_rebalanced_portfolio(asset_returns: pd.DataFrame) -> pd.Series:
     """
@@ -81,9 +68,6 @@ def monthly_rebalanced_portfolio(asset_returns: pd.DataFrame) -> pd.Series:
     )
 
 
-# --------------------------------------------------
-# 4. Performance helper functions
-# --------------------------------------------------
 
 def annualised_return(return_series: pd.Series) -> float:
     return_series = return_series.dropna()
@@ -152,10 +136,6 @@ def information_ratio(return_series: pd.Series, benchmark_series: pd.Series) -> 
     return active_return_annualised / te
 
 
-# --------------------------------------------------
-# 5. Define robustness portfolios
-# --------------------------------------------------
-
 portfolio_definitions = {
     # Original benchmark portfolios
     "SPY": ["SPY"],
@@ -203,10 +183,6 @@ portfolio_definitions = {
 }
 
 
-# --------------------------------------------------
-# 6. Build portfolio returns
-# --------------------------------------------------
-
 portfolio_returns = pd.DataFrame(index=returns.index)
 
 for portfolio_name, tickers in portfolio_definitions.items():
@@ -239,8 +215,6 @@ portfolio_returns["Mixed_AI_No_Semis"] = (
     + 0.5 * portfolio_returns["AI_Infrastructure_No_Semis"]
 )
 
-
-# Reorder columns
 portfolio_returns = portfolio_returns[
     [
         "Original_Pure_AI_Tech",
@@ -255,11 +229,6 @@ portfolio_returns = portfolio_returns[
         "SPY",
     ]
 ]
-
-
-# --------------------------------------------------
-# 7. Calculate full-sample robustness metrics
-# --------------------------------------------------
 
 summary_rows = []
 
@@ -287,10 +256,6 @@ for portfolio in portfolio_returns.columns:
 
     summary_rows.append(row)
 
-
-# --------------------------------------------------
-# 8. AI-boom robustness metrics
-# --------------------------------------------------
 
 ai_boom_returns = portfolio_returns.loc[
     portfolio_returns.index >= "2022-12-01"
@@ -329,10 +294,6 @@ robustness_summary = robustness_summary.sort_values(
 )
 
 
-# --------------------------------------------------
-# 9. Save outputs
-# --------------------------------------------------
-
 portfolio_returns_file = os.path.join(
     PROCESSED_DATA_PATH,
     "robustness_portfolio_daily_returns.csv"
@@ -349,10 +310,6 @@ robustness_summary.to_csv(robustness_summary_file, index=False)
 print(f"Saved robustness portfolio returns to: {portfolio_returns_file}")
 print(f"Saved robustness summary to: {robustness_summary_file}")
 
-
-# --------------------------------------------------
-# 10. Print results
-# --------------------------------------------------
 
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 220)

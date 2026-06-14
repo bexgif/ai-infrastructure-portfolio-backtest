@@ -4,11 +4,6 @@ import os
 import numpy as np
 import pandas as pd
 
-
-# --------------------------------------------------
-# 1. Project settings
-# --------------------------------------------------
-
 PROCESSED_DATA_PATH = "data/processed"
 OUTPUTS_PATH = "outputs"
 
@@ -18,15 +13,11 @@ PORTFOLIO_RETURNS_FILE = os.path.join(
 )
 
 TRADING_DAYS = 252
-RISK_FREE_RATE = 0.00  # Initial assumption. Later we can improve this using Fama-French RF.
+RISK_FREE_RATE = 0.00  # Initial assumption
 
 
 os.makedirs(OUTPUTS_PATH, exist_ok=True)
 
-
-# --------------------------------------------------
-# 2. Load portfolio returns
-# --------------------------------------------------
 
 print("Loading portfolio returns...")
 
@@ -40,10 +31,6 @@ returns = returns.sort_index()
 
 print(f"Loaded portfolio returns with {returns.shape[0]} rows and {returns.shape[1]} portfolios.")
 
-
-# --------------------------------------------------
-# 3. Helper functions
-# --------------------------------------------------
 
 def annualised_return(return_series: pd.Series) -> float:
     """
@@ -151,11 +138,6 @@ def information_ratio(return_series: pd.Series, benchmark_series: pd.Series) -> 
 
     return active_return_annualised / te
 
-
-# --------------------------------------------------
-# 4. Calculate summary metrics
-# --------------------------------------------------
-
 summary_rows = []
 
 for portfolio in returns.columns:
@@ -195,26 +177,13 @@ performance_summary = performance_summary.sort_values(
 )
 
 
-# --------------------------------------------------
-# 5. Calculate correlation matrix
-# --------------------------------------------------
-
 correlation_matrix = returns.corr()
 
-
-# --------------------------------------------------
-# 6. Calculate drawdown table
-# --------------------------------------------------
 
 drawdowns = pd.DataFrame(index=returns.index)
 
 for portfolio in returns.columns:
     drawdowns[portfolio] = drawdown_series(returns[portfolio])
-
-
-# --------------------------------------------------
-# 7. Save outputs
-# --------------------------------------------------
 
 performance_summary_file = os.path.join(
     OUTPUTS_PATH,
@@ -239,11 +208,7 @@ print(f"Saved performance summary to: {performance_summary_file}")
 print(f"Saved correlation matrix to: {correlation_matrix_file}")
 print(f"Saved drawdowns to: {drawdowns_file}")
 
-
-# --------------------------------------------------
-# 8. Print key outputs
-# --------------------------------------------------
-
+# Print key outputs
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 180)
 
