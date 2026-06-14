@@ -1,0 +1,7 @@
+Portfolio,Annualised alpha,Alpha t-stat,Alpha p-value,Market beta,R-squared,Observations
+Pure_AI_Tech,17.7%,3.20,0.001,1.35,0.81,1841
+Mixed_AI,15.0%,3.96,0.000,1.22,0.87,1841
+AI_Infrastructure_With_Semis,14.8%,3.34,0.001,1.16,0.80,1841
+AI_Infrastructure_Core,12.3%,2.77,0.006,1.09,0.77,1841
+QQQ,3.6%,1.92,0.055,1.10,0.96,1841
+SPY,-0.1%,-0.25,0.802,0.98,1.00,1841

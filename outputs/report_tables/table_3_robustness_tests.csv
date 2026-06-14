@@ -1,0 +1,19 @@
+Period,Portfolio,Final wealth from $1,Annualised return,Annualised volatility,Sharpe ratio,Maximum drawdown,Correlation with QQQ,Beta to QQQ,Information ratio vs QQQ
+"AI-boom period, post-ChatGPT",Original_Pure_AI_Tech,5.32,61.0%,30.1%,2.03,-28.5%,0.90,1.35,1.61
+"AI-boom period, post-ChatGPT",Original_Mixed_AI,4.33,51.8%,24.8%,2.09,-26.9%,0.93,1.14,1.70
+"AI-boom period, post-ChatGPT",Pure_AI_Tech_Ex_NVDA,4.19,50.3%,28.5%,1.77,-28.9%,0.87,1.23,1.12
+"AI-boom period, post-ChatGPT",Mixed_AI_Ex_NVDA,3.85,46.8%,23.7%,1.97,-26.1%,0.92,1.09,1.38
+"AI-boom period, post-ChatGPT",Mixed_AI_No_Semis,3.62,44.2%,23.1%,1.92,-25.4%,0.91,1.05,1.14
+"AI-boom period, post-ChatGPT",Original_AI_Infrastructure_Core,3.38,41.5%,23.9%,1.74,-26.9%,0.79,0.94,0.64
+"AI-boom period, post-ChatGPT",AI_Infrastructure_No_Semis,2.98,36.5%,23.2%,1.57,-25.5%,0.74,0.86,0.35
+"AI-boom period, post-ChatGPT",QQQ,2.51,30.0%,20.1%,1.49,-22.8%,1.00,1.00,
+"AI-boom period, post-ChatGPT",SPY,1.91,20.2%,15.2%,1.32,-18.8%,0.95,0.72,-1.17
+"Full sample, 2019 onwards",Original_Pure_AI_Tech,14.85,43.8%,33.9%,1.29,-54.8%,0.92,1.30,1.20
+"Full sample, 2019 onwards",Original_Mixed_AI,11.41,38.8%,27.4%,1.42,-41.2%,0.94,1.07,1.27
+"Full sample, 2019 onwards",Pure_AI_Tech_Ex_NVDA,9.63,35.7%,32.0%,1.12,-54.3%,0.91,1.21,0.79
+"Full sample, 2019 onwards",Mixed_AI_Ex_NVDA,9.18,34.8%,26.3%,1.32,-40.1%,0.93,1.02,0.96
+"Full sample, 2019 onwards",Mixed_AI_No_Semis,8.57,33.5%,25.9%,1.30,-38.8%,0.92,1.00,0.81
+"Full sample, 2019 onwards",Original_AI_Infrastructure_Core,7.91,32.1%,25.1%,1.28,-36.5%,0.80,0.84,0.43
+"Full sample, 2019 onwards",AI_Infrastructure_No_Semis,6.80,29.5%,24.9%,1.18,-37.7%,0.75,0.78,0.27
+"Full sample, 2019 onwards",QQQ,4.87,23.8%,24.0%,0.99,-35.1%,1.00,1.00,
+"Full sample, 2019 onwards",SPY,3.31,17.5%,19.5%,0.90,-33.7%,0.94,0.76,-0.70

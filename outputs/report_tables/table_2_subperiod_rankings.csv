@@ -1,0 +1,25 @@
+Period,Portfolio,Return rank,Sharpe rank,Annualised return,Annualised volatility,Sharpe ratio,Maximum drawdown,Beta to QQQ
+"AI-boom period, post-ChatGPT",Pure_AI_Tech,1,2,61.0%,30.1%,2.03,-28.5%,1.35
+"AI-boom period, post-ChatGPT",Mixed_AI,2,1,51.8%,24.8%,2.09,-26.9%,1.14
+"AI-boom period, post-ChatGPT",AI_Infrastructure_With_Semis,3,3,47.9%,25.1%,1.91,-27.9%,1.05
+"AI-boom period, post-ChatGPT",AI_Infrastructure_Core,4,4,41.5%,23.9%,1.74,-26.9%,0.94
+"AI-boom period, post-ChatGPT",QQQ,5,5,30.0%,20.1%,1.49,-22.8%,1.00
+"AI-boom period, post-ChatGPT",SPY,6,6,20.2%,15.2%,1.32,-18.8%,0.72
+"COVID-era onwards, 2020 onwards",Pure_AI_Tech,1,4,40.1%,34.9%,1.15,-54.8%,1.29
+"COVID-era onwards, 2020 onwards",Mixed_AI,2,2,36.6%,28.5%,1.28,-41.2%,1.07
+"COVID-era onwards, 2020 onwards",AI_Infrastructure_With_Semis,3,1,35.6%,27.7%,1.29,-35.6%,0.94
+"COVID-era onwards, 2020 onwards",AI_Infrastructure_Core,4,3,31.2%,26.5%,1.18,-36.5%,0.85
+"COVID-era onwards, 2020 onwards",QQQ,5,5,21.6%,25.0%,0.87,-35.1%,1.00
+"COVID-era onwards, 2020 onwards",SPY,6,6,15.5%,20.3%,0.76,-33.7%,0.76
+"Full sample, 2019 onwards",Pure_AI_Tech,1,3,43.8%,33.9%,1.29,-54.8%,1.30
+"Full sample, 2019 onwards",Mixed_AI,2,1,38.8%,27.4%,1.42,-41.2%,1.07
+"Full sample, 2019 onwards",AI_Infrastructure_With_Semis,3,2,36.9%,26.4%,1.40,-35.6%,0.93
+"Full sample, 2019 onwards",AI_Infrastructure_Core,4,4,32.1%,25.1%,1.28,-36.5%,0.84
+"Full sample, 2019 onwards",QQQ,5,5,23.8%,24.0%,0.99,-35.1%,1.00
+"Full sample, 2019 onwards",SPY,6,6,17.5%,19.5%,0.90,-33.7%,0.76
+"Recent period, 2024 onwards",AI_Infrastructure_With_Semis,1,1,48.5%,27.1%,1.79,-27.9%,1.11
+"Recent period, 2024 onwards",Pure_AI_Tech,2,4,46.8%,29.9%,1.56,-28.5%,1.30
+"Recent period, 2024 onwards",Mixed_AI,3,2,45.9%,26.0%,1.77,-26.9%,1.16
+"Recent period, 2024 onwards",AI_Infrastructure_Core,4,3,43.5%,25.8%,1.69,-26.9%,1.02
+"Recent period, 2024 onwards",QQQ,5,6,26.8%,20.8%,1.29,-22.8%,1.00
+"Recent period, 2024 onwards",SPY,6,5,21.4%,15.9%,1.34,-18.8%,0.73
